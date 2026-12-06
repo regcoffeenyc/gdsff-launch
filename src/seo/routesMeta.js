@@ -14,17 +14,18 @@ export const routesMeta = {
     ka: {
       title: 'GDSFF | დინამიური სროლისა და ფუნქციური ფიტნესის ფედერაცია',
       description:
-        'დინამიური სროლისა და ფუნქციური ფიტნესის ეროვნული ფედერაცია საქართველოში: 2026 წლის ღონისძიებები, წევრობა, უსაფრთხოების წესები, დოკუმენტები და კონტაქტი.',
+        'დინამიური სროლისა და ფუნქციური ფიტნესის ეროვნული ფედერაცია საქართველოში: ღონისძიებების კალენდარი, წევრობა, უსაფრთხოების წესები, დოკუმენტები და კონტაქტი.',
     },
     en: {
       title: 'GDSFF | Georgian Dynamic Shooting & Functional Fitness Federation',
       description:
-        'The national federation for dynamic shooting and functional fitness in Georgia: 2026 events, membership, safety rules, official documents and contacts.',
+        'The national federation for dynamic shooting and functional fitness in Georgia: event calendar, membership, safety rules, official documents and contacts.',
     },
   },
   '/about': {
+    lastmod: '2026-12-07',
     ka: {
-      title: 'ჩვენ შესახებ | GDSFF',
+      title: 'ფედერაციის შესახებ: მისია და წესდება | GDSFF',
       description:
         'გაეცანით საქართველოს დინამიური სროლისა და ფუნქციური ფიტნესის ფედერაციის მისიას, წესდებასა და ისტორიას.',
     },
@@ -35,61 +36,68 @@ export const routesMeta = {
     },
   },
   '/sports': {
+    lastmod: '2026-12-07',
     ka: {
-      title: 'სპორტული დისციპლინები | GDSFF',
+      title: 'დინამიური სროლა და ფუნქციური ფიტნესი | GDSFF',
       description:
-        'დინამიური სროლა, ფუნქციური ფიტნესი და სხვა დისციპლინები GDSFF-ის ეგიდით საქართველოში.',
+        'დინამიური სროლა და ფუნქციური ფიტნესი საქართველოში GDSFF-ის ეგიდით: შეჯიბრების ფორმატები, ფიზიკური მომზადება და სპორტსმენის განვითარების გზა.',
     },
     en: {
-      title: 'Sports Disciplines | GDSFF',
+      title: 'Dynamic Shooting & Functional Fitness in Georgia | GDSFF',
       description:
-        'Dynamic shooting, functional fitness and other disciplines governed by GDSFF in Georgia.',
+        'Dynamic shooting and functional fitness in Georgia under GDSFF: match formats, physical preparation and the athlete development pathway.',
     },
   },
   '/leadership': {
     lastmod: '2026-12-07',
     ka: {
-      title: 'ხელმძღვანელობა | GDSFF',
-      description: 'GDSFF-ის ხელმძღვანელობა — პრეზიდენტი, დირექტორი და გუნდი.',
+      title: 'ხელმძღვანელობა: პრეზიდენტი და დირექტორი | GDSFF',
+      description:
+        'საქართველოს დინამიური სროლისა და ფუნქციური ფიტნესის ფედერაციის ხელმძღვანელობა: პრეზიდენტი გიორგი გაგნიძე, დირექტორი ანა ფანჩულიძე და უსაფრთხოების ოფიცრები.',
     },
     en: {
-      title: 'Leadership | GDSFF',
-      description: 'GDSFF leadership — president, director and the federation team.',
+      title: 'Leadership: President and Director | GDSFF',
+      description:
+        'Leadership of the Georgian Dynamic Shooting & Functional Fitness Federation: President Giorgi Gagnidze, Director Ana Panchulidze and the safety officers.',
     },
   },
   '/membership': {
     lastmod: '2026-12-07',
     ka: {
-      title: 'გახდი წევრი | GDSFF',
+      title: 'გაწევრიანება: წევრობის ონლაინ განაცხადი | GDSFF',
       description:
         'შემოუერთდით GDSFF-ს — წევრობის ონლაინ განაცხადი სპორტსმენებისთვის, კლუბებისა და პარტნიორებისთვის.',
     },
     en: {
-      title: 'Become a Member | GDSFF',
+      title: 'Membership: Apply Online | GDSFF',
       description:
         'Join GDSFF — online membership application for athletes, clubs and partners in Georgia.',
     },
   },
   '/events': {
+    lastmod: '2026-12-07',
     ka: {
-      title: 'შეჯიბრებები და ივენთები | GDSFF',
+      title: 'შეჯიბრებების კალენდარი: დინამიური სროლა და ფიტნესი | GDSFF',
       description:
-        'GDSFF-ის 2026 წლის კალენდარი — ეროვნული ჩემპიონატები, სავარჯიშო ბანაკები და საერთაშორისო ივენთები.',
+        'GDSFF-ის შეჯიბრებების კალენდარი საქართველოში — რეიტინგული მატჩები, მსაჯთა კლინიკები, საწვრთნელი ბანაკები და საერთაშორისო ღონისძიებები თარიღებითა და ლოკაციებით.',
     },
     en: {
-      title: 'Dynamic Shooting & Functional Fitness Events 2026 | GDSFF',
+      title: 'Dynamic Shooting & Functional Fitness Events | GDSFF',
       description:
-        'GDSFF 2026 calendar — national championships, training camps and international events in Georgia.',
+        'The GDSFF competition calendar in Georgia — ranking matches, officials clinics, training camps and international events, with dates and venues.',
     },
   },
   '/partners': {
+    lastmod: '2026-12-07',
     ka: {
-      title: 'პარტნიორები | GDSFF',
-      description: 'GDSFF-ის პარტნიორი ორგანიზაციები, სასროლეთები და მხარდამჭერები.',
+      title: 'პარტნიორები, სპონსორები და სასროლეთები | GDSFF',
+      description:
+        'საქართველოს დინამიური სროლისა და ფუნქციური ფიტნესის ფედერაციის პარტნიორი ორგანიზაციები, სპონსორები და მასპინძელი სასროლეთები.',
     },
     en: {
-      title: 'Partners | GDSFF',
-      description: 'GDSFF partner organizations, shooting ranges and supporters.',
+      title: 'Partners, Sponsors and Host Ranges | GDSFF',
+      description:
+        'Partner organizations, sponsors and host shooting ranges of the Georgian Dynamic Shooting & Functional Fitness Federation.',
     },
   },
   '/support': {
@@ -105,14 +113,14 @@ export const routesMeta = {
     },
   },
   '/gallery': {
-    lastmod: '2026-10-04',
+    lastmod: '2026-12-07',
     ka: {
       title: 'სიახლეები და გალერეა | GDSFF',
-      description: 'GDSFF-ის ოფიციალური სიახლეები, iF3-ის წევრობა და ფოტო-ვიდეო მასალა ფედერაციის ღონისძიებებიდან.',
+      description: 'GDSFF-ის ოფიციალური სიახლეები, ICFRA-ს, IDPA-სა და iF3-ის წევრობა და ფოტო-ვიდეო მასალა ფედერაციის ღონისძიებებიდან.',
     },
     en: {
       title: 'News & Gallery | GDSFF',
-      description: 'Official GDSFF news, iF3 membership announcement, photos and videos from federation events.',
+      description: 'Official GDSFF news — ICFRA, IDPA and iF3 membership announcements — with photos and videos from federation events.',
     },
   },
   '/documents': {
@@ -140,6 +148,19 @@ export const routesMeta = {
         'GDSFF is IDPA-affiliated club CL100829 in Tbilisi, Georgia. Five federation instructors earned IDPA Safety Officer certification on 2 October 2026.',
     },
   },
+  '/news/icfra-observer-membership': {
+    lastmod: '2026-12-07',
+    ka: {
+      title: 'საქართველო — ICFRA-ს დამკვირვებელი წევრი | GDSFF',
+      description:
+        'ICFRA-ს საბჭომ საქართველო დამკვირვებელ წევრად დაამტკიცა; გადაწყვეტილება ფედერაციას 2026 წლის 5 ოქტომბერს ეცნობა. ქვეყანას ICFRA-ში GDSFF წარმოადგენს, თბილისი.',
+    },
+    en: {
+      title: 'Georgia is an ICFRA Observer Member | GDSFF',
+      description:
+        'The ICFRA Council approved Georgia as an Observer Member; the federation was notified on 5 October 2026. Georgia is represented at ICFRA by GDSFF, Tbilisi.',
+    },
+  },
   '/news/if3-membership': {
     lastmod: '2026-12-07',
     ka: {
@@ -156,32 +177,36 @@ export const routesMeta = {
   '/glossary': {
     lastmod: '2026-12-07',
     ka: {
-      title: 'განმარტებითი ლექსიკონი | GDSFF',
+      title: 'სასროლო სპორტის განმარტებითი ლექსიკონი | GDSFF',
       description: 'სასროლო სპორტის ტერმინების განმარტებითი ლექსიკონი ქართულად — ჩამოტვირთვადი PDF ვერსიით.',
     },
     en: {
       title: 'Shooting Sports Glossary | GDSFF',
-      description: 'Glossary of shooting sports terminology with a downloadable PDF version.',
+      description:
+        'Glossary of shooting sports and range safety terms, with references to the GDSFF Safety Standards Rulebook and a downloadable PDF version.',
     },
   },
   '/safety-consent': {
+    lastmod: '2026-12-07',
     ka: {
-      title: 'უსაფრთხოების თანხმობა | GDSFF',
+      title: 'უსაფრთხოების წესები და თანხმობის ფორმა | GDSFF',
       description: 'GDSFF-ის უსაფრთხოების წესებზე თანხმობის ფორმა სროლის ღონისძიებებში მონაწილეობისთვის.',
     },
     en: {
-      title: 'Safety Consent | GDSFF',
-      description: 'GDSFF safety rules consent form for participation in shooting events.',
+      title: 'Safety Rules & Informed Consent Form | GDSFF',
+      description:
+        'GDSFF range safety rules and the informed consent form for participants in federation shooting events in Georgia.',
     },
   },
   '/contact': {
+    lastmod: '2026-12-07',
     ka: {
-      title: 'კონტაქტი | GDSFF',
+      title: 'კონტაქტი: ტელეფონი, ელფოსტა, მისამართი | GDSFF',
       description:
         'დაუკავშირდით საქართველოს დინამიური სროლისა და ფუნქციური ფიტნესის ფედერაციას — ტელეფონი, ელფოსტა, მისამართი.',
     },
     en: {
-      title: 'Contact the Federation | GDSFF',
+      title: 'Contact GDSFF: Phone, Email, Address',
       description:
         'Get in touch with the Georgian Dynamic Shooting & Functional Fitness Federation — phone, email, address.',
     },

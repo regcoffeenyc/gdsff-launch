@@ -56,12 +56,12 @@ test('all 30 built pages have route-specific metadata and populated HTML', () =>
   }
 })
 
-test('sitemap includes exactly the 30 public canonical URLs', () => {
+test('sitemap includes exactly the 32 public canonical URLs', () => {
   const sitemap = read('dist/sitemap.xml')
   const actual = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
-  assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) ?? []).length, 30)
+  assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) ?? []).length, 32)
   const expected = LANGS.flatMap((language) => indexableRoutes.map((route) => getRouteMetadata(route, language).url))
-  assert.equal(actual.length, 30)
+  assert.equal(actual.length, 32)
   assert.deepEqual(actual.sort(), expected.sort())
 })
 
@@ -200,6 +200,7 @@ test('each federation announcement has its own citable URL and NewsArticle marku
   const articles = {
     '/news/gdsff-joins-idpa': { published: '2026-10-04', mustSay: ['CL100829', 'Tbilisi'] },
     '/news/if3-membership': { published: '2026-09-01', mustSay: [] },
+    '/news/icfra-observer-membership': { published: '2026-10-05', mustSay: ['Observer', 'Tbilisi'] },
   }
   for (const [route, expected] of Object.entries(articles)) {
     assert.ok(indexableRoutes.includes(route), `${route} must be in the sitemap`)

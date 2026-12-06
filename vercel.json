@@ -61,6 +61,11 @@
       "permanent": true
     },
     {
+      "source": "/news/icfra-observer-membership",
+      "destination": "/ka/news/icfra-observer-membership",
+      "permanent": true
+    },
+    {
       "source": "/news/if3-membership",
       "destination": "/ka/news/if3-membership",
       "permanent": true
@@ -133,6 +138,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico|mp4)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     },

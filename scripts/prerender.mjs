@@ -15,6 +15,7 @@ import { kaContent } from '../src/content/kaContent.js'
 import { glossaryTerms, glossaryCategories } from '../src/content/glossaryContent.js'
 import { idpaAnnouncement } from '../src/content/idpaAnnouncement.js'
 import { if3Membership } from '../src/content/if3Membership.js'
+import { icfraMembership } from '../src/content/icfraMembership.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = join(__dirname, '..')
@@ -184,6 +185,7 @@ function glossaryJsonld(lang, pageUrl) {
 const NEWS = {
   '/news/gdsff-joins-idpa': idpaAnnouncement,
   '/news/if3-membership': if3Membership,
+  '/news/icfra-observer-membership': icfraMembership,
 }
 
 function newsJsonld(route, lang, pageUrl, image) {
@@ -196,7 +198,7 @@ function newsJsonld(route, lang, pageUrl, image) {
     '@id': `${pageUrl}#article`,
     headline: news.title,
     description: news.summary,
-    articleBody: [news.lead, news.text].filter(Boolean).join(' '),
+    articleBody: [news.lead, news.representation, news.text].filter(Boolean).join(' '),
     datePublished: entry.date,
     dateModified: entry.date,
     inLanguage: lang,
@@ -211,8 +213,32 @@ function newsJsonld(route, lang, pageUrl, image) {
   return jsonld(payload)
 }
 
+// Where a page sits: home, then the page; an announcement sits under News &
+// Gallery, which is where the site lists it. Names are the pages' own titles
+// with the brand suffix dropped, so the trail cannot disagree with the page.
+function crumbName(route, lang) {
+  const parts = getRouteMetadata(route, lang).title.split(' | ')
+  return (parts.find((part) => part !== 'GDSFF') ?? parts[0]).split(': ')[0]
+}
+
+function breadcrumbJsonld(route, lang) {
+  if (route === '/') return ''
+  const trail = ['/', ...(NEWS[route] ? ['/gallery'] : []), route]
+  return jsonld({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((step, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: step === '/' ? 'GDSFF' : crumbName(step, lang),
+      item: getRouteMetadata(step, lang).url,
+    })),
+  })
+}
+
 function routeHead(route, lang, meta) {
   const parts = []
+  if (!meta.noindex) parts.push(breadcrumbJsonld(route, lang))
   if (route === '/') {
     // The hero photo is the LCP element on the homepage: fetch it before CSS is parsed.
     parts.push(
@@ -224,7 +250,7 @@ function routeHead(route, lang, meta) {
   if (route === '/leadership') parts.push(leadershipJsonld(lang, meta.url))
   if (route === '/glossary') parts.push(glossaryJsonld(lang, meta.url))
   if (NEWS[route]) parts.push(newsJsonld(route, lang, meta.url, meta.ogImage))
-  return parts.join('\n    ')
+  return parts.filter(Boolean).join('\n    ')
 }
 
 function buildHead(route, lang) {
@@ -302,6 +328,21 @@ for (const route of indexableRoutes) {
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlEntries.join('\n')}\n</urlset>\n`,
+)
+
+// llms.txt: the same indexable pages, by name, for assistants that read it.
+// Titles and descriptions only — every fact stays on its own page.
+const llmsSection = (lang, heading) =>
+  `## ${heading}\n\n` +
+  indexableRoutes
+    .map((route) => {
+      const meta = getRouteMetadata(route, lang)
+      return `- [${meta.title.replace(/ \| GDSFF$/, '')}](${meta.url}): ${meta.description}`
+    })
+    .join('\n')
+writeFileSync(
+  join(dist, 'llms.txt'),
+  `# GDSFF — Georgian Dynamic Shooting & Functional Fitness Federation\n\n> The national federation for dynamic shooting and functional fitness in Georgia, based in Tbilisi. The site is published in Georgian (/ka/) and English (/en/).\n\n${llmsSection('en', 'English')}\n\n${llmsSection('ka', 'ქართული')}\n`,
 )
 
 // 404 page must exist in output for Vercel to serve real 404s.

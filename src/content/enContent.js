@@ -223,7 +223,7 @@ export const enContent = {
   },
   sports: {
     eyebrow: 'Sport Disciplines',
-    title: 'Two disciplines, one performance-driven federation identity.',
+    title: 'Dynamic shooting and functional fitness in Georgia',
     text:
       'The sport model combines precise competition systems with modern athletic preparation so the federation can support both technical excellence and broad public engagement.',
     highlights: ['Stage-based match formats', 'Performance testing and conditioning', 'Athlete pathway design'],
@@ -424,7 +424,7 @@ export const enContent = {
   },
   contact: {
     eyebrow: 'Contact',
-    title: 'Official contact channels for federation, partner, and event communication.',
+    title: 'Contact the federation: official channels',
     text:
       'The contact page provides clear channels for general inquiries, partnership outreach, and host-club coordination through one official federation presence.',
     highlights: ['Official email contact', 'Partner outreach path', 'Host club coordination'],

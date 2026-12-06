@@ -3,6 +3,7 @@ import { buildFederationNav } from '../components/FederationNavigation'
 import { officialLaunchContent } from '../content/officialLaunchContent'
 import { supportContent } from '../content/supportContent'
 import { if3Membership } from '../content/if3Membership'
+import { icfraMembership } from '../content/icfraMembership'
 import { getSafetyTeamName, safetyTeamContent, safetyTeamMembers } from '../content/safetyTeamContent'
 
 const sportsAnchorIds = ['dynamic-shooting', 'functional-fitness', 'tactical-performance']
@@ -424,6 +425,15 @@ export function buildSiteSearchIndex(copy) {
     }))
 
   const entries = [
+    {
+      kind: 'section',
+      title: icfraMembership[localeKey].title,
+      description: icfraMembership[localeKey].summary,
+      to: '/news/icfra-observer-membership',
+      section: icfraMembership[localeKey].eyebrow,
+      meta: '/news/icfra-observer-membership',
+      keywords: ['ICFRA', 'F-Class', 'Target Rifle', 'fullbore', 'Observer Member', 'დამკვირვებელი წევრი', icfraMembership[localeKey].lead],
+    },
     {
       kind: 'section',
       title: idpaAnnouncement[localeKey].title,

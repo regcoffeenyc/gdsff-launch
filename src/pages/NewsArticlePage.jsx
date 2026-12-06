@@ -1,6 +1,8 @@
 import PageHero from '../components/PageHero'
 import IdpaAnnouncement from '../components/IdpaAnnouncement'
 import If3Announcement from '../components/If3Announcement'
+import IcfraAnnouncement from '../components/IcfraAnnouncement'
+import { icfraMembership } from '../content/icfraMembership'
 import { idpaAnnouncement } from '../content/idpaAnnouncement'
 import { if3Membership } from '../content/if3Membership'
 
@@ -29,6 +31,7 @@ import { if3Membership } from '../content/if3Membership'
 export const NEWS_ARTICLES = {
   'gdsff-joins-idpa': idpaAnnouncement,
   'if3-membership': if3Membership,
+  'icfra-observer-membership': icfraMembership,
 }
 
 export default function NewsArticlePage({ copy, article }) {
@@ -39,7 +42,9 @@ export default function NewsArticlePage({ copy, article }) {
   return (
     <>
       <PageHero eyebrow={news.eyebrow} title={news.title} text={news.summary} />
-      {article === 'gdsff-joins-idpa' ? (
+      {article === 'icfra-observer-membership' ? (
+        <IcfraAnnouncement locale={copy.locale} />
+      ) : article === 'gdsff-joins-idpa' ? (
         <IdpaAnnouncement locale={copy.locale} />
       ) : (
         <If3Announcement locale={copy.locale} anchor="if3-membership" />

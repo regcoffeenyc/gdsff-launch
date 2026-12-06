@@ -53,6 +53,7 @@ export default function App({ language = 'ka' }) {
         <Route path="/documents" element={<DocumentsPage copy={copy} />} />
         <Route path="/glossary" element={<GlossaryPage copy={copy} />} />
         <Route path="/news/gdsff-joins-idpa" element={<NewsArticlePage copy={copy} article="gdsff-joins-idpa" />} />
+        <Route path="/news/icfra-observer-membership" element={<NewsArticlePage copy={copy} article="icfra-observer-membership" />} />
         <Route path="/news/if3-membership" element={<NewsArticlePage copy={copy} article="if3-membership" />} />
         <Route path="/safety-consent" element={<SafetyConsentPage copy={copy} />} />
         <Route path="/contact" element={<ContactPage copy={copy} />} />

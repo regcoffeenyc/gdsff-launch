@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import GalleryLightbox from '../components/GalleryLightbox'
 import If3Announcement from '../components/If3Announcement'
 import IdpaAnnouncement from '../components/IdpaAnnouncement'
+import IcfraAnnouncement from '../components/IcfraAnnouncement'
 import { faqContent } from '../content/faqContent'
 import { membershipApplicationContent } from '../content/membershipApplicationContent'
 import { officialLaunchContent } from '../content/officialLaunchContent'
@@ -384,6 +385,7 @@ export default function HomePage({ copy }) {
         </div>
       </section>
 
+      <IcfraAnnouncement locale={copy.locale} compact />
       <IdpaAnnouncement locale={copy.locale} compact />
       <If3Announcement locale={copy.locale} compact />
 
