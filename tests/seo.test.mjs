@@ -56,12 +56,12 @@ test('all 30 built pages have route-specific metadata and populated HTML', () =>
   }
 })
 
-test('sitemap includes exactly the 26 public canonical URLs', () => {
+test('sitemap includes exactly the 30 public canonical URLs', () => {
   const sitemap = read('dist/sitemap.xml')
   const actual = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
-  assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) ?? []).length, 26)
+  assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) ?? []).length, 30)
   const expected = LANGS.flatMap((language) => indexableRoutes.map((route) => getRouteMetadata(route, language).url))
-  assert.equal(actual.length, 26)
+  assert.equal(actual.length, 30)
   assert.deepEqual(actual.sort(), expected.sort())
 })
 
@@ -151,6 +151,19 @@ test('trailing-slash and index.html aliases redirect to the canonical URL', () =
     assert.equal(find(source)?.permanent, true, source)
   }
   assert.equal(find('/:lang(ka|en)/:page/').destination, '/:lang/:page')
+  /* :page matches a single segment, so nested routes such as
+     /en/news/gdsff-joins-idpa need their own alias redirects or Vercel serves
+     both the slashed and unslashed form with 200 and the 9 Nov report returns.
+     Every indexable route deeper than one segment must be covered here. */
+  for (const source of ['/:lang(ka|en)/:section/:page/index.html', '/:lang(ka|en)/:section/:page/']) {
+    assert.equal(find(source)?.permanent, true, source)
+    assert.equal(find(source).destination, '/:lang/:section/:page')
+  }
+  const deep = indexableRoutes.filter((route) => route.split('/').length - 1 > 1)
+  assert.ok(deep.length > 0, 'nested routes exist, so the patterns above are load-bearing')
+  for (const route of deep) {
+    assert.equal(route.split('/').length - 1, 2, `${route}: only two-segment routes have an alias redirect`)
+  }
   for (const language of LANGS) {
     assert.equal(getRouteMetadata('/', language).url, `${SITE}/${language}/`)
     assert.equal(getRouteMetadata('/about/', language).url, `${SITE}/${language}/about`)
@@ -173,4 +186,44 @@ test('every upcoming calendar event states entryFee and registrationOpens', () =
 test('gdsff.com/journal goes to the range journal', () => {
   const r = JSON.parse(read('vercel.json')).redirects.find((x) => x.source === '/journal')
   assert.equal(r?.destination, 'https://journal.gdsff.com/')
+})
+
+/* A fact with no URL cannot be cited. A GEO audit (2026-12-06) asked an
+   assistant about IDPA clubs in Tbilisi and it answered that no information
+   existed, returning only clubs in the US state of Georgia — while this
+   federation is IDPA club CL100829 with five certified Safety Officers. The
+   claim lived in a homepage section pointing at /gallery#news-updates, so it
+   had no address to cite and nothing disambiguated "Georgia" from the US state.
+   Both announcements now have their own routes, NewsArticle markup, and name
+   the city and country in the passage carrying the claim. */
+test('each federation announcement has its own citable URL and NewsArticle markup', () => {
+  const articles = {
+    '/news/gdsff-joins-idpa': { published: '2026-10-04', mustSay: ['CL100829', 'Tbilisi'] },
+    '/news/if3-membership': { published: '2026-09-01', mustSay: [] },
+  }
+  for (const [route, expected] of Object.entries(articles)) {
+    assert.ok(indexableRoutes.includes(route), `${route} must be in the sitemap`)
+    for (const language of LANGS) {
+      const { url } = getRouteMetadata(route, language)
+      const html = read(`dist/${language}${route}/index.html`)
+      const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+      const article = blocks.find((block) => block['@type'] === 'NewsArticle')
+      assert.ok(article, `${language}${route} must carry NewsArticle`)
+      assert.equal(article.datePublished, expected.published)
+      assert.equal(article.url, url)
+      assert.equal(article.publisher['@id'], `${SITE}/#organization`)
+      assert.equal(article.author['@id'], `${SITE}/#organization`)
+      assert.ok(article.headline && article.articleBody, 'headline and body come from the shared content')
+      assert.match(html, new RegExp(`<link rel="canonical" href="${url}" />`))
+      // The source link must never be a known 404 again.
+      assert.doesNotMatch(html, /idpa\.com\/clubs\/gdsff/)
+    }
+    // The English page is what an English-language query reaches, so the
+    // disambiguating facts must be in its own copy, not only in the Georgian.
+    const englishText = read(`dist/en${route}/index.html`).replace(/<[^>]+>/g, ' ')
+    for (const phrase of expected.mustSay) {
+      assert.ok(englishText.includes(phrase), `en${route} must state ${phrase}`)
+    }
+  }
 })

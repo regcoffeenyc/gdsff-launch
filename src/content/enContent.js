@@ -82,7 +82,8 @@ export const enContent = {
     hero: {
       badge: 'National Federation',
       title: 'Georgian Dynamic Shooting & Functional Fitness Federation',
-      lead: 'National federation platform for governance, competition, and international representation.',
+      lead:
+        'The Georgian Dynamic Shooting & Functional Fitness Federation (GDSFF) is the national governing body for dynamic shooting and competitive functional fitness in Georgia. Based in Tbilisi, it has been the iF3 member federation for Georgia since September 2026 and is IDPA-affiliated club CL100829.',
       text:
         'GDSFF serves as the official public platform for dynamic shooting and functional fitness in Georgia, bringing together competition governance, athlete pathways, safety standards, and partner-facing communications in one disciplined identity.',
       primaryAction: { label: 'Explore 2026 Calendar', to: '/events' },
@@ -260,7 +261,7 @@ export const enContent = {
     profiles: [
       {
         role: 'President',
-        name: 'George Gagnidze',
+        name: 'Giorgi Gagnidze',
         focus: 'Institutional strategy and representation',
         text:
           'Leads federation formation, stakeholder alignment, and long-range positioning for dynamic shooting and functional fitness in Georgia.',

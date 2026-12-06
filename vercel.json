@@ -56,6 +56,16 @@
       "permanent": true
     },
     {
+      "source": "/news/gdsff-joins-idpa",
+      "destination": "/ka/news/gdsff-joins-idpa",
+      "permanent": true
+    },
+    {
+      "source": "/news/if3-membership",
+      "destination": "/ka/news/if3-membership",
+      "permanent": true
+    },
+    {
       "source": "/safety-consent",
       "destination": "/ka/safety-consent",
       "permanent": true
@@ -83,6 +93,16 @@
     {
       "source": "/:lang(ka|en)/index.html",
       "destination": "/:lang/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ka|en)/:section/:page/index.html",
+      "destination": "/:lang/:section/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ka|en)/:section/:page/",
+      "destination": "/:lang/:section/:page",
       "permanent": true
     },
     {

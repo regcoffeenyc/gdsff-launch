@@ -173,20 +173,20 @@ for (const language of ['en', 'ka']) {
     })
   })
 
-  test(`${language}: registered 101 stays independent of 25 real website applications and statuses`, async (t) => {
+  test(`${language}: registered 200 stays independent of 25 real website applications and statuses`, async (t) => {
     await withApp(t, language, '/membership', async ({ document }) => {
-      assert.equal(document.querySelector('.registered-members-total strong').textContent, '101')
+      assert.equal(document.querySelector('.registered-members-total strong').textContent, '200')
       assert.equal(document.querySelector('.membership-stat-total strong').textContent, '25')
       assert.deepEqual([...document.querySelectorAll('.membership-status-chip strong')].map((el) => el.textContent), ['20', '02', '03', '00', '00'])
-      assert.equal(document.querySelector('.registered-members-stat time').dateTime, '2026-10-03')
+      assert.equal(document.querySelector('.registered-members-stat time').dateTime, '2026-12-07')
       assert.equal(document.querySelector('.registered-members-total span').textContent, language === 'en' ? 'Registered members' : 'რეგისტრირებული წევრები')
       assert.equal(document.querySelector('.membership-stat-total span').textContent, language === 'en' ? 'Total Online Applications' : 'სულ ონლაინ განაცხადები')
     })
   })
 
-  test(`${language}: unavailable application data is unknown, while confirmed membership remains 101`, async (t) => {
+  test(`${language}: unavailable application data is unknown, while confirmed membership remains 200`, async (t) => {
     await withApp(t, language, '/membership', async ({ document }) => {
-      assert.equal(document.querySelector('.registered-members-total strong').textContent, '101')
+      assert.equal(document.querySelector('.registered-members-total strong').textContent, '200')
       assert.equal(document.querySelector('.membership-stat-total strong').textContent, '—')
       assert.ok([...document.querySelectorAll('.membership-status-chip strong')].every((el) => el.textContent === '—'))
     }, true)
@@ -196,7 +196,7 @@ for (const language of ['en', 'ka']) {
     for (const route of ['', '/membership']) {
       const html = readFileSync(new URL(`../dist/${language}${route}/index.html`, import.meta.url), 'utf8')
       const { document } = new JSDOM(html).window
-      assert.equal(document.querySelector('.registered-members-total strong').textContent, '101')
+      assert.equal(document.querySelector('.registered-members-total strong').textContent, '200')
       assert.equal(document.querySelector('.registered-members-stat time').dateTime, registeredMembership.confirmedOn)
       assert.ok(document.querySelector(`.site-menu-link[href="/${language}/leadership#safety-officers-instructors"]`))
       const ids = [...document.querySelectorAll('[id]')].map((el) => el.id)
@@ -206,7 +206,7 @@ for (const language of ['en', 'ka']) {
 }
 
 test('registered membership is an explicit dated snapshot, not a fabricated application total', () => {
-  assert.deepEqual(registeredMembership, { total: 101, confirmedOn: '2026-10-03', source: 'Federation confirmation' })
+  assert.deepEqual(registeredMembership, { total: 200, confirmedOn: '2026-12-07', source: 'Federation confirmation' })
   const home = readFileSync(new URL('../src/pages/HomePage.jsx', import.meta.url), 'utf8')
   assert.doesNotMatch(home, /getMembershipSummary|totalApplications/)
 })

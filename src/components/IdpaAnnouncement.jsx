@@ -36,12 +36,14 @@ export default function IdpaAnnouncement({ locale, compact = false }) {
             <p>{news.text}</p>
           </>}
           <div className="if3-news-actions">
-            <Link className="primary-button" to={compact ? '/gallery#news-updates' : '/leadership#safety-officers-instructors'}>
+            <Link className="primary-button" to={compact ? '/news/gdsff-joins-idpa' : '/leadership#safety-officers-instructors'}>
               {compact ? news.readMore : news.teamLabel}
             </Link>
-            <a className="if3-source-link" href={idpaAnnouncement.source} target="_blank" rel="noopener noreferrer">
-              {news.sourceLabel} <span aria-hidden="true">↗</span>
-            </a>
+            {idpaAnnouncement.source && (
+              <a className="if3-source-link" href={idpaAnnouncement.source} target="_blank" rel="noopener noreferrer">
+                {news.sourceLabel} <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
         </div>
       </article>
