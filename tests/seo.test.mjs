@@ -151,6 +151,19 @@ test('trailing-slash and index.html aliases redirect to the canonical URL', () =
     assert.equal(find(source)?.permanent, true, source)
   }
   assert.equal(find('/:lang(ka|en)/:page/').destination, '/:lang/:page')
+  /* :page matches a single segment, so nested routes such as
+     /en/news/gdsff-joins-idpa need their own alias redirects or Vercel serves
+     both the slashed and unslashed form with 200 and the 9 Nov report returns.
+     Every indexable route deeper than one segment must be covered here. */
+  for (const source of ['/:lang(ka|en)/:section/:page/index.html', '/:lang(ka|en)/:section/:page/']) {
+    assert.equal(find(source)?.permanent, true, source)
+    assert.equal(find(source).destination, '/:lang/:section/:page')
+  }
+  const deep = indexableRoutes.filter((route) => route.split('/').length - 1 > 1)
+  assert.ok(deep.length > 0, 'nested routes exist, so the patterns above are load-bearing')
+  for (const route of deep) {
+    assert.equal(route.split('/').length - 1, 2, `${route}: only two-segment routes have an alias redirect`)
+  }
   for (const language of LANGS) {
     assert.equal(getRouteMetadata('/', language).url, `${SITE}/${language}/`)
     assert.equal(getRouteMetadata('/about/', language).url, `${SITE}/${language}/about`)

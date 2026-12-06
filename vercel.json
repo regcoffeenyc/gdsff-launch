@@ -96,6 +96,16 @@
       "permanent": true
     },
     {
+      "source": "/:lang(ka|en)/:section/:page/index.html",
+      "destination": "/:lang/:section/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ka|en)/:section/:page/",
+      "destination": "/:lang/:section/:page",
+      "permanent": true
+    },
+    {
       "source": "/:lang(ka|en)/:page/index.html",
       "destination": "/:lang/:page",
       "permanent": true
