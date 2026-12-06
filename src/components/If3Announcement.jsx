@@ -41,13 +41,15 @@ export default function If3Announcement({ locale, compact = false, anchor }) {
           )}
           <div className="if3-news-actions">
             {compact ? (
-              <Link className="primary-button" to="/gallery#if3-membership">{news.readMore}</Link>
+              <Link className="primary-button" to="/news/if3-membership">{news.readMore}</Link>
             ) : (
               <Link className="primary-button" to="/membership#online-application">{news.membershipLabel}</Link>
             )}
-            <a className="if3-source-link" href={if3Membership.source} target="_blank" rel="noopener noreferrer">
-              {news.sourceLabel} <span aria-hidden="true">↗</span>
-            </a>
+            {if3Membership.source && (
+              <a className="if3-source-link" href={if3Membership.source} target="_blank" rel="noopener noreferrer">
+                {news.sourceLabel} <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
         </div>
       </article>

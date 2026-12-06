@@ -18,7 +18,10 @@ for (const language of ['en', 'ka']) {
     for (const member of safetyTeamMembers) {
       assert.ok(article.querySelector(`a[href="/${language}/leadership#safety-team-${member.id}"]`))
     }
-    assert.ok(article.querySelector('a[href="https://www.idpa.com/clubs/gdsff/"]'))
+    // The per-club deep link (/clubs/gdsff/) 404s — IDPA never published a page
+    // for the club — so the source link points at the club registry both
+    // sourceLabels actually name. Restore the deep link only once it returns 200.
+    assert.ok(article.querySelector('a[href="https://www.idpa.com/clubs/"]'))
     assert.doesNotMatch(article.textContent, /Goderdzi|Metreveli|გოდერძი|მეტრეველი|IDPA.certified instructor|Safety Officer Instructor/i)
     assert.ok(document.querySelector('#if3-membership a[href="/downloads/gdsff-if3-certificate.pdf"]'))
     const ids = [...document.querySelectorAll('[id]')].map(el => el.id)
@@ -27,8 +30,10 @@ for (const language of ['en', 'ka']) {
   })
   test(`${language}: homepage teaser links to the new announcement and retains iF3 link`, () => {
     const document = new JSDOM(readFileSync(`dist/${language}/index.html`, 'utf8')).window.document
-    assert.ok(document.querySelector(`#latest-idpa-news a[href="/${language}/gallery#news-updates"]`))
-    assert.ok(document.querySelector(`#latest-news a[href="/${language}/gallery#if3-membership"]`))
+    // The announcement now has a URL of its own, so the teaser leads to the
+    // citable page instead of a fragment on the gallery page.
+    assert.ok(document.querySelector(`#latest-idpa-news a[href="/${language}/news/gdsff-joins-idpa"]`))
+    assert.ok(document.querySelector(`#latest-news a[href="/${language}/news/if3-membership"]`))
     assert.equal(document.querySelector('#latest-idpa-news time').dateTime, '2026-10-04')
     const ids = [...document.querySelectorAll('[id]')].map(el => el.id)
     assert.equal(new Set(ids).size, ids.length)

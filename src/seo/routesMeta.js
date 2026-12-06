@@ -126,6 +126,32 @@ export const routesMeta = {
         'Official documents — charter, membership application, safety rules and regulations.',
     },
   },
+  '/news/gdsff-joins-idpa': {
+    lastmod: '2026-12-07',
+    ka: {
+      title: 'GDSFF IDPA-ს შეუერთდა — კლუბი CL100829 | GDSFF',
+      description:
+        'GDSFF ოფიციალურად არის IDPA-ს კლუბი CL100829 თბილისიდან, საქართველო. ფედერაციის ხუთმა ინსტრუქტორმა 2026 წლის 2 ოქტომბერს უსაფრთხოების ოფიცრის სერტიფიკატი მიიღო.',
+    },
+    en: {
+      title: 'GDSFF joins IDPA — club CL100829 | GDSFF',
+      description:
+        'GDSFF is IDPA-affiliated club CL100829 in Tbilisi, Georgia. Five federation instructors earned IDPA Safety Officer certification on 2 October 2026.',
+    },
+  },
+  '/news/if3-membership': {
+    lastmod: '2026-12-07',
+    ka: {
+      title: 'GDSFF — iF3-ის წევრი ფედერაცია საქართველოდან | GDSFF',
+      description:
+        'ფუნქციური ფიტნესის საერთაშორისო ფედერაციამ (iF3) GDSFF წევრად მიიღო 2026 წლის 1 სექტემბერს. წევრობის სერტიფიკატი ხელმისაწვდომია.',
+    },
+    en: {
+      title: 'GDSFF is an iF3 member federation for Georgia | GDSFF',
+      description:
+        'The International Functional Fitness Federation (iF3) welcomed GDSFF as its national federation member in Georgia on 1 September 2026. Membership certificate available.',
+    },
+  },
   '/glossary': {
     lastmod: '2026-12-07',
     ka: {
