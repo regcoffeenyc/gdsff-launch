@@ -58,6 +58,7 @@ export const routesMeta = {
     },
   },
   '/membership': {
+    lastmod: '2026-12-07',
     ka: {
       title: 'გახდი წევრი | GDSFF',
       description:
