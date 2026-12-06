@@ -31,4 +31,3 @@ dist-ssr/
 # and rebuilt from defaults when absent; a committed copy shadows the seed
 # and once arrived carrying page ids a test had written.
 server/data/social-state.local.json
-verify.txt
