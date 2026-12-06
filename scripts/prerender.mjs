@@ -5,20 +5,21 @@
 // share image and structured data. It also generates dist/sitemap.xml from
 // routesMeta so the sitemap can never disagree with what was prerendered.
 
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dirname, join } from 'node:path'
 import { mkdirSync, readFileSync, writeFileSync, cpSync, existsSync } from 'node:fs'
 import { getRouteMetadata, allRoutes, indexableRoutes, LANGS, SITE } from '../src/seo/routesMeta.js'
 import { faqContent } from '../src/content/faqContent.js'
 import { enContent } from '../src/content/enContent.js'
 import { kaContent } from '../src/content/kaContent.js'
+import { glossaryTerms, glossaryCategories } from '../src/content/glossaryContent.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = join(__dirname, '..')
 const dist = join(root, 'dist')
 const ssrDist = join(root, 'dist-ssr')
 
-const { render } = await import(join(ssrDist, 'prerender-entry.js'))
+const { render } = await import(pathToFileURL(join(ssrDist, 'prerender-entry.js')).href)
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 
 const ORG_ID = `${SITE}/#organization`
@@ -126,7 +127,7 @@ function leadershipJsonld(lang, pageUrl) {
           { name: 'ანა ფანჩულიძე', jobTitle: 'დირექტორი', id: 'director' },
         ]
       : [
-          { name: 'George Gagnidze', jobTitle: 'President', id: 'president' },
+          { name: 'Giorgi Gagnidze', jobTitle: 'President', id: 'president' },
           { name: 'Ana Panchulidze', jobTitle: 'Director', id: 'director' },
         ]
   return jsonld({
@@ -142,6 +143,36 @@ function leadershipJsonld(lang, pageUrl) {
   })
 }
 
+// DefinedTermSet for the explanatory glossary. Built from the same
+// glossaryContent.js the page and the printable PDF render, so the markup can
+// never drift from the visible terms. Each term carries its category and, where
+// the rulebook defines it, the GDSFF Safety Standards Rulebook section as
+// termCode. Nothing is invented: a term without a `cite` simply omits termCode.
+function glossaryJsonld(lang, pageUrl) {
+  const setId = `${pageUrl}#glossary`
+  const catName = Object.fromEntries(glossaryCategories.map((c) => [c.key, c[lang]]))
+  return jsonld({
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': setId,
+    name: lang === 'ka' ? 'განმარტებითი ლექსიკონი' : 'Explanatory Glossary',
+    url: pageUrl,
+    inLanguage: lang,
+    publisher: { '@id': ORG_ID },
+    hasDefinedTerm: glossaryTerms.map((entry) => {
+      const term = {
+        '@type': 'DefinedTerm',
+        name: entry[lang].term,
+        description: entry[lang].def,
+        inDefinedTermSet: { '@id': setId },
+      }
+      if (catName[entry.cat]) term.termCode = catName[entry.cat]
+      if (entry.cite) term.identifier = `GDSFF Safety Standards Rulebook ${entry.cite}`
+      return term
+    }),
+  })
+}
+
 function routeHead(route, lang, meta) {
   const parts = []
   if (route === '/') {
@@ -153,6 +184,7 @@ function routeHead(route, lang, meta) {
   }
   if (route === '/events') parts.push(eventsJsonld(lang, meta.url, meta.ogImage))
   if (route === '/leadership') parts.push(leadershipJsonld(lang, meta.url))
+  if (route === '/glossary') parts.push(glossaryJsonld(lang, meta.url))
   return parts.join('\n    ')
 }
 

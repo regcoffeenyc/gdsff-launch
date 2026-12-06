@@ -10,7 +10,7 @@ export const LASTMOD = '2026-09-19'
 
 export const routesMeta = {
   '/': {
-    lastmod: '2026-10-04',
+    lastmod: '2026-12-07',
     ka: {
       title: 'GDSFF | დინამიური სროლისა და ფუნქციური ფიტნესის ფედერაცია',
       description:
@@ -47,6 +47,7 @@ export const routesMeta = {
     },
   },
   '/leadership': {
+    lastmod: '2026-12-07',
     ka: {
       title: 'ხელმძღვანელობა | GDSFF',
       description: 'GDSFF-ის ხელმძღვანელობა — პრეზიდენტი, დირექტორი და გუნდი.',
@@ -126,6 +127,7 @@ export const routesMeta = {
     },
   },
   '/glossary': {
+    lastmod: '2026-12-07',
     ka: {
       title: 'განმარტებითი ლექსიკონი | GDSFF',
       description: 'სასროლო სპორტის ტერმინების განმარტებითი ლექსიკონი ქართულად — ჩამოტვირთვადი PDF ვერსიით.',

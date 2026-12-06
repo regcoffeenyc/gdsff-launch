@@ -1,0 +1,10 @@
+/en/glossary  DefinedTermSet OK  terms=28  name=Explanatory Glossary
+   sample: Range Officer (RO) | termCode=Roles & ranks | identifier=GDSFF Safety Standards Rulebook §4.1
+/ka/glossary  DefinedTermSet OK  terms=28  name=განმარტებითი ლექსიკონი
+   sample: ტირის ოფიცერი (RO) | termCode=როლები და წოდებები | identifier=GDSFF Safety Standards Rulebook §4.1
+/en/leadership Person names: ['Giorgi Gagnidze', 'Ana Panchulidze']
+   'George Gagnidze' in page HTML: False
+   'Giorgi Gagnidze' count in page HTML: 7
+homepage contactPoint: True  knowsLanguage=['ka', 'en']
+/en/ homepage contains CL100829 in body: True
+/ka/ homepage contains CL100829 in body: True
