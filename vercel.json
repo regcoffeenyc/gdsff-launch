@@ -126,6 +126,16 @@
       "permanent": true
     },
     {
+      "source": "/downloads",
+      "destination": "/ka/documents",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/",
+      "destination": "/ka/documents",
+      "permanent": true
+    },
+    {
       "source": "/journal",
       "destination": "https://journal.gdsff.com/",
       "permanent": false

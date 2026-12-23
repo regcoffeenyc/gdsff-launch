@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { allRoutes, getRouteMetadata, indexableRoutes, LANGS, SITE } from '../src/seo/routesMeta.js'
 import { enContent } from '../src/content/enContent.js'
@@ -65,10 +65,13 @@ test('sitemap includes exactly the 32 public canonical URLs', () => {
   assert.deepEqual(actual.sort(), expected.sort())
 })
 
+const folderAliases = ['/downloads', '/downloads/']
+
 test('legacy redirects are permanent and every destination was prerendered', () => {
   const config = JSON.parse(read('vercel.json'))
   // Language-prefixed sources are the canonical-alias redirects tested below.
-  const legacy = config.redirects.filter(({ source, destination }) => !source.startsWith('/:lang') && !destination.startsWith('https://'))
+  // Folder aliases such as /downloads are tested in their own test below.
+  const legacy = config.redirects.filter(({ source, destination }) => !source.startsWith('/:lang') && !destination.startsWith('https://') && !folderAliases.includes(source))
   assert.equal(legacy.length, allRoutes.length)
   assert.deepEqual(legacy.map(({ source }) => source).sort(), [...allRoutes].sort())
   for (const redirect of legacy) {
@@ -227,4 +230,37 @@ test('each federation announcement has its own citable URL and NewsArticle marku
       assert.ok(englishText.includes(phrase), `en${route} must state ${phrase}`)
     }
   }
+})
+
+/* Search Console, 10 Dec 2026: "Not found (404)". Googlebot requests
+   path-shaped strings it finds in the JavaScript bundle, as it did with /api/
+   in October. The bundle holds the bare folder "/downloads/" (the base the
+   document links are built from) and "/media/placeholder.jpg", and neither
+   existed. Every absolute path quoted in the bundle must now be a file, a
+   prerendered page or a redirect. */
+test('every path quoted in the JavaScript bundle resolves', () => {
+  const config = JSON.parse(read('vercel.json'))
+  for (const source of folderAliases) {
+    const redirect = config.redirects.find((r) => r.source === source)
+    assert.ok(redirect, `${source} has no redirect`)
+    assert.equal(redirect.destination, '/ka/documents')
+    assert.equal(redirect.permanent, true)
+  }
+  const redirectPatterns = config.redirects.map(({ source }) =>
+    new RegExp(`^${source.replace(/:\w+\(([^)]+)\)/g, '($1)').replace(/:\w+/g, '[^/]+')}$`))
+  const resolves = (path) => {
+    const file = new URL(`../dist${path}`, import.meta.url)
+    return existsSync(file) && !path.endsWith('/')
+      || existsSync(new URL(`../dist${path.replace(/\/$/, '')}/index.html`, import.meta.url))
+      || redirectPatterns.some((pattern) => pattern.test(path))
+  }
+  const folders = /^\/(downloads|documents|media|images|gallery|leadership|icons|fonts|ka|en|news)(\/|$)/
+  const assets = readdirSync(new URL('../dist/assets/', import.meta.url)).filter((name) => name.endsWith('.js'))
+  const missing = new Set()
+  for (const name of assets) {
+    for (const [, path] of read(`dist/assets/${name}`).matchAll(/["'`](\/[A-Za-z0-9_\-./]+)["'`]/g)) {
+      if (folders.test(path) && !resolves(path)) missing.add(path)
+    }
+  }
+  assert.deepEqual([...missing], [])
 })
